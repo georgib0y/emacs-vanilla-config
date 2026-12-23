@@ -102,15 +102,6 @@
 	(setq s (cdr (cdr s))))
       (substring out 1))))
 
-(defun me/create-tmp-file (name)
-  "Create a new file in a temp directory with `NAME' and yank path."
-  (interactive "sFile Name: ")
-  (let ((path (file-name-concat temporary-file-directory name)))
-    (find-file path)
-    (kill-new path)
-    (message "Opened file at: %s" path)))
-
-
 ;;; System specific config
 (cl-defstruct me/config
   "A collection of variables that could change based on the computer/system I'm on."
@@ -324,8 +315,6 @@
 	 `(("C-c o x" . scratch-buffer)
 	   ("C-c C-d" . duplicate-line)
 	   ("C-c l" . me/toggle-dark-themes)
-	   ("C-c t" . me/create-tmp-file)
-	   ("C-c n" . me/create-tmp-file)
 	   ("C-c C-n" . next-buffer)
 	   ("C-c C-p" . previous-buffer)
 	   ("C-M-h" . backward-kill-word)))
@@ -605,6 +594,7 @@ or tls config."
          ("C-c k" . consult-kmacro)
          ("C-c m" . consult-man)
          ("C-c i" . consult-info)
+	 ("C-c t" . consult-theme)
          ([remap Info-search] . consult-info)
          ;; C-x bindings in `ctl-x-map'
          ("C-x M-:" . consult-complex-command)     ;; orig. repeat-complex-command

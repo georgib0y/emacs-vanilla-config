@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: std.log.debug
+# key: dbg
+# --
+std.log.debug("$1", .{$2});$0
